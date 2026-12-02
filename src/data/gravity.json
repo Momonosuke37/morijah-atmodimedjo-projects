@@ -1,0 +1,23 @@
+{
+  "source": "ECO6427-PanelData/HW 4/HW 4 - Morijah Atmodimedjo.log (Stata; reg, xtreg fe/re, xthtaylor). Data: Serlenga & Shin (2007) replication data, intra-EU trade.",
+  "language": {
+    "type": "bars",
+    "options": { "min": 0, "max": 1.8 },
+    "highlight": 2,
+    "items": [
+      { "label": "Pooled OLS", "value": 0.234, "display": "0.23" },
+      { "label": "Random effects", "value": 0.655, "display": "0.66" },
+      { "label": "Hausman–Taylor", "value": 1.560, "display": "1.56" }
+    ]
+  },
+  "ht": {
+    "type": "ci",
+    "options": { "min": -1, "max": 3, "ticks": [-1, 0, 1, 2, 3] },
+    "rows": [
+      { "label": "Distance (log)", "est": -0.378, "lo": -0.753, "hi": -0.003, "display": "−0.38" },
+      { "label": "Shared border", "est": 0.610, "lo": 0.093, "hi": 1.127, "display": "+0.61" },
+      { "label": "Common language", "est": 1.560, "lo": 0.236, "hi": 2.884, "display": "+1.56" },
+      { "label": "Both in the euro", "est": 0.086, "lo": 0.033, "hi": 0.138, "display": "+0.09" }
+    ]
+  }
+}

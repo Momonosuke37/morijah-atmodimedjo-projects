@@ -1,0 +1,116 @@
+<!--meta {"title": "Oil Prices & ExxonMobil", "description": "How crude-oil prices and OPEC supply relate to ExxonMobil's share price and capital spending, 2010–2022: time series, regimes, lags and regression.", "nav": "projects"} -->
+<!--data:oil-->
+<article class="wrap">
+  <header class="page-head">
+    <h1>Oil prices move ExxonMobil's stock almost at once. Its investment follows months later.</h1>
+    <p class="credit">Group project with one teammate, ISM 6405 Advanced Business Analytics, FAU, spring 2026. Python in Google Colab.</p>
+    <ul class="facts">
+      <li><strong>71%</strong>of share-price variation explained by oil price and OPEC output (R² = 0.71)</li>
+      <li><strong>+37%</strong>higher capital spending in high-oil-price periods (p = 0.006)</li>
+      <li><strong>4 sources</strong>merged into one monthly series: daily, monthly and filing-period data</li>
+    </ul>
+  </header>
+
+  <div class="body">
+
+    <div>
+      <section class="cs-section" id="question">
+        <h2>The question</h2>
+        <p>When oil markets swing, how fast does an oil major respond, both in how investors value it and in how much it invests? We asked how crude-oil prices and OPEC supply relate to ExxonMobil's stock and its capital expenditures (CAPEX).</p>
+        <p class="muted">Why it matters: pricing, budgeting and forecasting teams need to know which signals act now and which act with a delay.</p>
+      </section>
+
+      <section class="cs-section" id="data">
+        <h2>Data</h2>
+        <dl class="dl">
+          <dt>Sources</dt><dd>ExxonMobil daily stock prices and daily crude-oil prices (Kaggle); OPEC monthly production; CAPEX from ExxonMobil's SEC filings (public EDGAR API)</dd>
+          <dt>Period</dt><dd>January 2010 – mid-2022, monthly (the stock-price file ends June 2022)</dd>
+          <dt>Cleaning</dt><dd>Converted every source to one date format; averaged daily prices to months; carried CAPEX forward between filings; built monthly returns and 1- and 2-month lagged oil prices; kept extreme values, since oil shocks are real events, not errors</dd>
+        </dl>
+      </section>
+
+      <section class="cs-section" id="approach">
+        <h2>Approach</h2>
+        <ul>
+          <li>First we looked at the shape of the data: trends, distributions and how the series move together <span class="term">(exploratory data analysis)</span>.</li>
+          <li>We grouped months into low, medium and high oil-price environments and tested whether investment differed between low and high <span class="term">(regime analysis, t-test)</span>.</li>
+          <li>We checked whether <em>past</em> oil prices line up with today's investment better than current prices do <span class="term">(lagged correlation)</span>.</li>
+          <li>Finally, two models measured how strongly oil price and OPEC supply relate to stock price and to CAPEX <span class="term">(ordinary least squares regression)</span>.</li>
+        </ul>
+      </section>
+
+      <section class="cs-section" id="findings">
+        <h2 >Key findings</h2>
+
+        <figure class="figure">
+          <h3>The stock tracks the oil cycle</h3>
+          <p class="finding">r = 0.49</p>
+          <div class="chart" data-chart="oil-lines" tabindex="0" role="img"
+               aria-label="Line chart, January 2010 to June 2022, indexed to 100. Oil and ExxonMobil both fall sharply in 2014 to 2016 and in early 2020, then recover; OPEC output stays comparatively flat."></div>
+          <ul class="legend"><li class="oil">Crude oil</li><li class="xom">ExxonMobil share price</li><li class="opec">OPEC output</li></ul>
+          <figcaption>Indexed to January 2010 = 100. Both drop in the 2014–16 oil glut and the 2020 COVID shock. The stock-price model explains 71% of the variation (R² = 0.71); oil's effect is positive and significant (p &lt; 0.001). Hover, or focus the chart and use the arrow keys, to read exact months.</figcaption>
+        </figure>
+
+        <figure class="figure">
+          <h3>Month-to-month returns barely respond</h3>
+          <p class="finding">Weak signal</p>
+          <div class="chart" data-chart="oil-returns" role="img"
+               aria-label="Correlations with ExxonMobil's monthly return: oil price 0.13, OPEC output minus 0.05, capital spending 0.03."></div>
+          <figcaption>All three correlations with monthly returns sit near zero. I read this as a real result, not a failure: short-term returns are driven mostly by things outside this data, such as market-wide sentiment. A model built to explain returns would add market and interest-rate factors.</figcaption>
+        </figure>
+
+        <figure class="figure">
+          <h3>Investment rises when oil stays high</h3>
+          <p class="finding">$13.3B to $18.2B</p>
+          <div class="chart" data-chart="oil-regime" role="img"
+               aria-label="Average CAPEX: 13.28 billion dollars in low-oil-price periods, 11.80 billion in medium, 18.21 billion in high."></div>
+          <figcaption>Average capital spending is 37% higher in high-price environments than in low ones (Welch t-test: t = −2.79, p = 0.006). Medium-price periods are the lowest of all, consistent with caution when the direction of prices is unclear. One caution I'd add as a reviewer: CAPEX is reported per filing and was carried forward to fill the months in between, so the test sees more independent observations than really exist. The direction is clear; the precision is likely overstated.</figcaption>
+        </figure>
+
+        <figure class="figure">
+          <h3>But investment responds with a delay</h3>
+          <div class="controls">
+            <label for="lag">Oil price from</label>
+            <input id="lag" type="range" min="1" max="3" step="1" value="1">
+            <span>months earlier, correlation with CAPEX</span>
+            <output id="lag-out" class="finding" for="lag">0.236</output>
+          </div>
+          <div class="chart" data-chart="oil-lag" data-control="lag" data-output="lag-out" role="img"
+               aria-label="Correlation between past oil prices and current CAPEX: 0.236 at one month, 0.295 at two months, 0.347 at three months."></div>
+          <figcaption>The link strengthens the further back you look: 0.236, then 0.295, then 0.347. In a regression on <em>current</em> oil price alone, CAPEX is barely explained (R² = 0.04). Investment follows sustained conditions, not this month's price.</figcaption>
+        </figure>
+      </section>
+
+      <section class="cs-section" id="so-what">
+        <h2>So what</h2>
+        <div class="callout">
+          <p><strong>For forecasting and FP&amp;A:</strong> use lagged, sustained price signals to project capital budgets. Current-month prices are too noisy.<br>
+          <strong>For pricing and commercial strategy:</strong> market value reacts quickly, but investment, and the capacity it builds, reacts slowly. Plans should allow for that gap.</p>
+        </div>
+      </section>
+
+      <section class="cs-section" id="limits">
+        <h2>Limitations &amp; next steps</h2>
+        <ul>
+          <li>One company, and correlation is not causation. Next: extend to several oil majors.</li>
+          <li>No macro controls (interest rates, GDP, the dollar). Next: add them.</li>
+          <li>CAPEX is quarterly at best. Next: model it at its true frequency with a <span class="term">distributed-lag model</span> instead of filling months.</li>
+        </ul>
+      </section>
+
+      <section class="cs-section" id="role">
+        <h2>My role</h2>
+        <p>Team of two; the work was shared. I made sure our datasets actually answered the research question, wrote the first draft of the project plan, coded my share of the exploratory analysis, and built the report's structure. I also reviewed and adjusted the presentation. My teammate sourced and coded the SEC data pull, set up the code structure and deepened the written analysis.</p>
+      </section>
+
+      <section class="cs-section" id="artifacts">
+        <h2>Tools &amp; artifacts</h2>
+        <dl class="dl">
+          <dt>Tools</dt><dd>Python (pandas, NumPy, matplotlib, seaborn, SciPy, statsmodels, requests) in Google Colab</dd>
+          <dt>Code</dt><dd>Group notebook; available on request</dd>
+          <dt>Report</dt><dd>Group report, not posted. Summary above. Charts 2–4 use the figures our notebook produced (150 monthly observations); chart 1 is redrawn from the project's raw data.</dd>
+        </dl>
+      </section>
+    </div>
+  </div>
+</article>

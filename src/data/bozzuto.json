@@ -1,0 +1,12 @@
+{
+  "source": "Resume v2 (Data Analyst), Bozzuto bullet points; personal performance figures only, no property data.",
+  "leases": {
+    "type": "bars",
+    "options": { "min": 0, "max": 8 },
+    "highlight": 1,
+    "items": [
+      { "label": "Monthly target", "value": 5, "display": "5 leases" },
+      { "label": "My average", "value": 7, "display": "7 leases" }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+<!--meta {"title": "What Drives Trade Between Countries", "description": "A gravity model of European trade, 1960–2001: how distance, borders and shared language shape trade, using the Hausman–Taylor estimator in Stata.", "nav": "projects"} -->
+<!--data:gravity-->
+<article class="wrap">
+  <header class="page-head">
+    <h1>Sharing a language multiplies trade between countries. The standard model can't even measure it.</h1>
+    <p class="credit">Solo coursework, ECO 6427 Panel Data Econometrics, FAU, spring 2025. Stata.</p>
+    <ul class="facts">
+      <li><strong>~4.8×</strong>trade between pairs that share a language (wide uncertainty band)</li>
+      <li><strong>+84%</strong>trade between countries that share a border</li>
+      <li><strong>3822</strong>observations: 91 country pairs × 42 years (1960–2001)</li>
+    </ul>
+  </header>
+
+  <div class="body">
+
+    <div>
+      <section class="cs-section" id="question">
+        <h2>The question</h2>
+        <p>Why do some countries trade far more with each other than their economic size predicts? The usual suspects (distance, borders, language) never change over time. That creates a problem: the most trusted panel method, which compares each pair with itself, throws exactly those factors away.</p>
+      </section>
+
+      <section class="cs-section" id="data">
+        <h2>Data</h2>
+        <dl class="dl">
+          <dt>Source</dt><dd>Replication data for Serlenga &amp; Shin (2007), <em>Journal of Applied Econometrics</em>: bilateral trade among European countries. Not re-hosted here.</dd>
+          <dt>Shape</dt><dd>91 country pairs × 42 years = 3,822 observations, balanced</dd>
+          <dt>Variables</dt><dd>Trade, combined GDP, economic similarity, factor endowments, real exchange rate, EU and euro membership, distance, shared border, common language</dd>
+        </dl>
+      </section>
+
+      <section class="cs-section" id="approach">
+        <h2>Approach</h2>
+        <ul>
+          <li>Started with one regression on all rows <span class="term">(pooled OLS)</span>, then compared each pair with itself over time <span class="term">(fixed effects)</span>. Fixed effects drops distance, border and language entirely.</li>
+          <li>A formal test showed the simpler random-effects shortcut is biased <span class="term">(Hausman test, p &lt; 0.001)</span>.</li>
+          <li>So I used a method that keeps the fixed-effects safeguards but still estimates the never-changing factors, using the data's own variation as instruments <span class="term">(Hausman–Taylor estimator)</span>.</li>
+          <li>I reproduced the published IV2 specification from the original paper.</li>
+        </ul>
+      </section>
+
+      <section class="cs-section" id="findings">
+        <h2 >Key findings</h2>
+        <figure class="figure">
+          <h3>The answer depends on the method</h3>
+          <p class="finding">Language effect: 0.23 rises to 1.56</p>
+          <div class="chart" data-chart="spec" data-src="gravity" data-key="language" role="img"
+               aria-label="Common-language coefficient: pooled OLS 0.23, random effects 0.66, Hausman–Taylor 1.56. Fixed effects cannot estimate it."></div>
+          <figcaption>Fixed effects can't estimate it at all (Stata omits it). Simpler models understate it several times over.</figcaption>
+        </figure>
+        <figure class="figure">
+          <h3>What drives trade (Hausman–Taylor)</h3>
+          <p class="finding">Estimates with 95% ranges</p>
+          <div class="chart" data-chart="spec" data-src="gravity" data-key="ht" role="img"
+               aria-label="Hausman–Taylor estimates with 95 percent intervals: distance minus 0.38 (minus 0.75 to 0.00), shared border 0.61 (0.09 to 1.13), common language 1.56 (0.24 to 2.88), both in the euro 0.09 (0.03 to 0.14)."></div>
+          <figcaption>10% more distance means about 3.5% less trade. A shared border adds about 84%. A common language means roughly 4.8× as much, though the wide band means the true effect could be much smaller. Sharing the euro adds about 9%.</figcaption>
+        </figure>
+      </section>
+
+      <section class="cs-section" id="so-what">
+        <h2>So what</h2>
+        <div class="callout">
+          <p><strong>For market-expansion and strategy roles:</strong> when picking new markets, structural factors such as distance, language and borders can matter as much as market size. A model that ignores them gives the wrong ranking.<br>
+          <strong>For any analyst:</strong> choosing the estimator is a business decision. Here it changed an answer from "small effect" to "the biggest effect in the model."</p>
+        </div>
+      </section>
+
+      <section class="cs-section" id="limits">
+        <h2>Limitations &amp; next steps</h2>
+        <ul>
+          <li>Wide intervals for language and border. Their direction is reliable, their size less so.</li>
+          <li>Common shocks hit all countries at once. The original paper's extension (CCEP-HT) handles that; it's the natural next step.</li>
+        </ul>
+      </section>
+
+      <section class="cs-section" id="role">
+        <h2>My role</h2>
+        <p>Solo coursework. I wrote the Stata code, ran all five models, interpreted the Hausman test and matched the published specification.</p>
+      </section>
+    </div>
+  </div>
+</article>

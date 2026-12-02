@@ -1,0 +1,103 @@
+<!--meta {"title": "Gasoline Price Sensitivity", "description": "Panel econometrics on 18 countries: treating them as one market nearly triples how price-sensitive gasoline demand looks. Fixed vs. random effects in Stata.", "nav": "projects"} -->
+<!--data:gasoline-->
+<article class="wrap">
+  <header class="page-head">
+    <h1>Lumping 18 countries together nearly triples how price-sensitive gasoline demand looks.</h1>
+    <p class="credit">Solo coursework, ECO 6427 Panel Data Econometrics, FAU, spring 2025. Stata.</p>
+    <ul class="facts">
+      <li><strong>−0.32</strong>price elasticity once each country is compared with itself: a 10% price rise cuts gasoline use per car by about 3%</li>
+      <li><strong>2.8×</strong>overstatement from the naive pooled model (−0.89)</li>
+      <li><strong>342</strong>country-year observations: 18 countries, 1960–1978</li>
+    </ul>
+  </header>
+
+  <div class="body">
+
+    <div>
+      <section class="cs-section" id="question">
+        <h2>The question</h2>
+        <p>If gasoline gets 10% more expensive, how much less do people use? That number, the <em>price elasticity</em>, drives pricing, tax and revenue forecasts. The catch: countries differ in ways the data doesn't record (geography, car culture, transit). Ignore that, and the estimate can be badly off.</p>
+      </section>
+
+      <section class="cs-section" id="data">
+        <h2>Data</h2>
+        <dl class="dl">
+          <dt>Source</dt><dd>Gasoline demand panel of Baltagi &amp; Griffin (1983), distributed with Baltagi's <em>Econometric Analysis of Panel Data</em> (Wiley). Not re-hosted here.</dd>
+          <dt>Shape</dt><dd>18 countries × 19 years (1960–1978) = 342 observations, balanced</dd>
+          <dt>Variables</dt><dd>Gasoline use per car, real income per person, real gasoline price, cars per person, all in logs, so coefficients read as percentage responses</dd>
+        </dl>
+      </section>
+
+      <section class="cs-section" id="approach">
+        <h2>Approach</h2>
+        <ul>
+          <li>First, one regression treating all 342 rows as a single market <span class="term">(pooled OLS)</span>.</li>
+          <li>Then I compared each country only with itself over time, which removes every fixed country trait <span class="term">(fixed effects)</span>.</li>
+          <li>A middle option treats country differences as random noise <span class="term">(random effects)</span>.</li>
+          <li>A formal test picked between the last two <span class="term">(Hausman test)</span>.</li>
+        </ul>
+      </section>
+
+      <section class="cs-section" id="findings">
+        <h2 >Key findings</h2>
+
+        <figure class="figure">
+          <h3>Same data, very different slope</h3>
+          <div class="controls">
+            <div class="seg" role="group" aria-label="Model">
+              <button type="button" data-target="gas-av" data-mode="pooled" aria-pressed="true">Pooled</button>
+              <button type="button" data-target="gas-av" data-mode="fe" aria-pressed="false">Fixed effects</button>
+            </div>
+            <span>price elasticity</span><output id="gas-out" class="finding">−0.89</output>
+          </div>
+          <div class="chart" id="gas-av" data-chart="gas-scatter" data-output="gas-out" role="img"
+               aria-label="Scatter of gasoline use against price after adjusting for income and car ownership. The pooled fit has slope minus 0.89; after removing country differences the points tighten and the slope flattens to minus 0.32."></div>
+          <figcaption>Each dot is one country-year, after adjusting for income and car ownership <span class="term">(added-variable plot)</span>. Switch to fixed effects: once country differences are removed, the points collapse and the slope flattens from −0.89 to −0.32. Recreated from the course data; slopes match my Stata output exactly.</figcaption>
+        </figure>
+
+        <figure class="figure">
+          <h3>Three models, one right answer</h3>
+          <p class="finding">Fixed effects wins the Hausman test (p &lt; 0.001)</p>
+          <div class="chart" data-chart="gas-coefs" role="img"
+               aria-label="Price elasticity by model: pooled OLS minus 0.89, random effects minus 0.42, fixed effects minus 0.32."></div>
+          <figcaption>Random effects sits in between, but the Hausman test rejects it: the hidden country traits are correlated with price, so only fixed effects is reliable. Income elasticity falls too, from 0.89 to 0.66.</figcaption>
+        </figure>
+
+        <figure class="figure">
+          <h3>Why: most of the gap is <em>between</em> countries</h3>
+          <p class="finding">82%</p>
+          <figcaption>Of the variation the model leaves unexplained, 82% comes from stable country differences (ρ = 0.82 in the random-effects output). A pooled model mistakes those differences for price effects.</figcaption>
+        </figure>
+      </section>
+
+      <section class="cs-section" id="so-what">
+        <h2>So what</h2>
+        <div class="callout">
+          <p><strong>For pricing and revenue roles:</strong> elasticities estimated across different markets, regions or stores can overstate price sensitivity several times over. Compare each market with itself first. Here, demand per car is inelastic (|−0.32| &lt; 1), so a price rise lowers volume far less than the naive model predicts.</p>
+        </div>
+      </section>
+
+      <section class="cs-section" id="limits">
+        <h2>Limitations &amp; next steps</h2>
+        <ul>
+          <li>Data ends in 1978. Today's elasticities will differ, but the method carries over.</li>
+          <li>Static model: demand adjusts over years, not instantly. Next: a dynamic panel with last year's demand as a predictor <span class="term">(Arellano–Bond)</span>, a method I applied later in the same course.</li>
+          <li>Price may respond to demand as well as drive it. Next: an instrument for price <span class="term">(IV estimation)</span>.</li>
+        </ul>
+      </section>
+
+      <section class="cs-section" id="role">
+        <h2>My role</h2>
+        <p>Solo coursework. I wrote the Stata code, ran all four models and interpreted the test. This page's charts were rebuilt from the same data and checked against my original output.</p>
+      </section>
+
+      <section class="cs-section" id="artifacts">
+        <h2>Tools &amp; artifacts</h2>
+        <dl class="dl">
+          <dt>Tools</dt><dd>Stata (<code>reg</code>, <code>xtreg, fe/re</code>, <code>hausman</code>); Python for the web charts</dd>
+          <dt>Code</dt><dd>Stata do-file and chart script to be published on GitHub after review</dd>
+        </dl>
+      </section>
+    </div>
+  </div>
+</article>

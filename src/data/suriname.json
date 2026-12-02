@@ -1,0 +1,34 @@
+{
+  "source": "Approximate values compiled in my ECO 6709 paper from IMF Article IV reports, World Bank WDI and WID.world. Ranges shown as midpoints for bar length; labels show the paper's ranges.",
+  "revenue": {
+    "type": "bars",
+    "options": { "min": 0, "max": 70 },
+    "highlight": 0,
+    "items": [
+      { "label": "Suriname", "value": 35, "display": "30–40%" },
+      { "label": "Guyana", "value": 60, "display": ">60%" },
+      { "label": "Trinidad & Tobago", "value": 40, "display": "~40%" },
+      { "label": "Botswana", "value": 30, "display": "~30%" },
+      { "label": "Norway", "value": 20, "display": "~20%" },
+      { "label": "Ghana", "value": 15, "display": "~15%" }
+    ]
+  },
+  "schooling": {
+    "type": "bars",
+    "options": { "min": 0, "max": 14 },
+    "highlight": 1,
+    "items": [
+      { "label": "Expected years", "value": 12.4, "display": "12.4 yrs" },
+      { "label": "Learning-adjusted", "value": 8.1, "display": "8.1 yrs" }
+    ]
+  },
+  "income": {
+    "type": "bars",
+    "options": { "min": 0, "max": 50 },
+    "highlight": 0,
+    "items": [
+      { "label": "Top 10% share", "value": 43, "display": "41–45%" },
+      { "label": "Bottom 50% share", "value": 15, "display": "14–16%" }
+    ]
+  }
+}

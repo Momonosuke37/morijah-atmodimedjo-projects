@@ -235,8 +235,8 @@ a[target="_blank"]::after { content: "\2197"; margin-left: 4px; font-size: 0.85e
 code { font-family: ui-monospace, Menlo, monospace; font-size: 0.88em; color: var(--paper); }
 
 .loop { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 0; border-top: 1px solid var(--hairline); }
-.loop li { counter-increment: step; display: grid; grid-template-columns: 3rem 1fr; padding: 16px 0; border-bottom: 1px solid var(--hairline); margin: 0; color: var(--graphite); }
-.loop li::before { content: counter(step); font-weight: 700; color: var(--paper); font-variant-numeric: tabular-nums; }
+.loop li { counter-increment: step; position: relative; padding: 16px 0 16px 3rem; border-bottom: 1px solid var(--hairline); margin: 0; color: var(--graphite); }
+.loop li::before { content: counter(step); position: absolute; left: 0; top: 16px; font-weight: 700; color: var(--paper); font-variant-numeric: tabular-nums; }
 .loop strong { color: var(--paper); font-weight: 600; }
 
 /* Figures */

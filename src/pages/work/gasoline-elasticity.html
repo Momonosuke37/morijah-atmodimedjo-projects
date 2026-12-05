@@ -53,6 +53,12 @@
           <div class="chart" id="gas-av" data-chart="gas-scatter" data-output="gas-out" role="img"
                aria-label="Scatter of gasoline use against price after adjusting for income and car ownership. The pooled fit has slope minus 0.89; after removing country differences the points tighten and the slope flattens to minus 0.32."></div>
           <figcaption>Each dot is one country-year, after adjusting for income and car ownership <span class="term">(added-variable plot)</span>. Switch to fixed effects: once country differences are removed, the points collapse and the slope flattens from −0.89 to −0.32. Recreated from the course data; slopes match my Stata output exactly.</figcaption>
+          <aside class="plain" aria-label="In plain English">
+            <h4>In plain English</h4>
+            <p><strong>Price elasticity</strong> answers one question: if the price goes up, how much less do people buy? −0.32 means a 10% price rise cuts gasoline use per car by about 3%.</p>
+            <p>The naive model compares countries directly, say one with cheap gas and big cars against one with expensive gas and small cars. Those countries differ in many ways besides price, and the naive model credits all of that difference to price.</p>
+            <p><strong>Fixed effects</strong> compares each country only with its own past, so permanent differences cancel out. What's left is the real price effect, and it is much smaller.</p>
+          </aside>
         </figure>
 
         <figure class="figure">
@@ -61,12 +67,23 @@
           <div class="chart" data-chart="gas-coefs" role="img"
                aria-label="Price elasticity by model: pooled OLS minus 0.89, random effects minus 0.42, fixed effects minus 0.32."></div>
           <figcaption>Random effects sits in between, but the Hausman test rejects it: the hidden country traits are correlated with price, so only fixed effects is reliable. Income elasticity falls too, from 0.89 to 0.66.</figcaption>
+          <aside class="plain" aria-label="In plain English">
+            <h4>In plain English</h4>
+            <p>Each bar is the same question answered by a different method. The three methods give three different answers.</p>
+            <p>The <strong>Hausman test</strong> checks whether the hidden country differences are tangled up with price. They are (p &lt; 0.001, very unlikely to be chance), which rules out the middle method and leaves fixed effects as the one to trust.</p>
+            <p>Income works the same way: in the reliable model, 10% more income means about 6.6% more gasoline use per car.</p>
+          </aside>
         </figure>
 
         <figure class="figure">
           <h3>Why: most of the gap is <em>between</em> countries</h3>
           <p class="finding">82%</p>
           <figcaption>Of the variation the model leaves unexplained, 82% comes from stable country differences (ρ = 0.82 in the random-effects output). A pooled model mistakes those differences for price effects.</figcaption>
+          <aside class="plain" aria-label="In plain English">
+            <h4>In plain English</h4>
+            <p>Most of what makes one country use more gasoline than another is permanent: geography, how cities are laid out, habits.</p>
+            <p>That permanent part is exactly what a naive model mistakes for the effect of price.</p>
+          </aside>
         </figure>
       </section>
 

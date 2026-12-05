@@ -220,6 +220,20 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: 0.88em; color: va
 .figure h3 { font-size: var(--t-base); font-weight: 600; letter-spacing: 0; font-variation-settings: 'wdth' 100; color: var(--graphite); }
 .figure .finding { font-size: var(--t-lg); font-weight: 700; font-variation-settings: 'wdth' 112; color: var(--paper); margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
 .figure figcaption { color: var(--graphite); font-size: 0.9375rem; margin-top: 14px; max-width: var(--measure); }
+/* "In plain English" notes: below the caption on small screens, beside the chart on wide ones */
+.plain { margin-top: 20px; padding: 16px 18px; max-width: var(--measure); border-left: 2px solid var(--signal); border-radius: 0 12px 12px 0; background: rgba(245, 245, 247, 0.045); color: var(--paper); font-size: 0.9375rem; line-height: 1.55; }
+.plain h4 { margin: 0 0 8px; font-size: var(--t-sm); font-weight: 600; letter-spacing: 0.02em; color: var(--signal); }
+.cs-section .plain p { margin: 0 0 10px; max-width: none; }
+.cs-section .plain p:last-child { margin-bottom: 0; }
+.plain strong { font-weight: 600; }
+@media (min-width: 1200px) {
+  .body { max-width: calc(860px + 56px + 320px); }
+  .figure { display: grid; grid-template-columns: minmax(0, 860px) 320px; column-gap: 56px; align-items: start; }
+  .figure > * { grid-column: 1; }
+  .figure > .plain { grid-column: 2; grid-row: 1 / span 8; margin-top: 0; position: sticky; top: 96px; }
+}
+@media (prefers-contrast: more) { .plain { background: none; border-left-width: 3px; } }
+
 .chart { position: relative; margin-top: 16px; touch-action: pan-y; }
 .chart svg { width: 100%; height: auto; overflow: visible; }
 .chart .axis text { fill: var(--graphite); font: 12px var(--font); }

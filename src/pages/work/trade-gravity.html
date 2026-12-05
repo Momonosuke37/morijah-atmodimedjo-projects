@@ -46,6 +46,12 @@
           <div class="chart" data-chart="spec" data-src="gravity" data-key="language" role="img"
                aria-label="Common-language coefficient: pooled OLS 0.23, random effects 0.66, Hausman–Taylor 1.56. Fixed effects cannot estimate it."></div>
           <figcaption>Fixed effects can't estimate it at all (Stata omits it). Simpler models understate it several times over.</figcaption>
+          <aside class="plain" aria-label="In plain English">
+            <h4>In plain English</h4>
+            <p>A <strong>gravity model</strong> works like physical gravity: big economies pull in more trade, and distance pushes it away.</p>
+            <p>Some trade drivers never change, like how far apart two countries are or whether they share a language. The most trusted method compares each pair of countries with itself over time, so anything that never changes drops out of it completely.</p>
+            <p><strong>Hausman–Taylor</strong> is a workaround: it keeps that protection but can still measure the permanent factors. With it, shared language turns out to matter far more than the simpler methods suggest.</p>
+          </aside>
         </figure>
         <figure class="figure">
           <h3>What drives trade (Hausman–Taylor)</h3>
@@ -53,6 +59,12 @@
           <div class="chart" data-chart="spec" data-src="gravity" data-key="ht" role="img"
                aria-label="Hausman–Taylor estimates with 95 percent intervals: distance minus 0.38 (minus 0.75 to 0.00), shared border 0.61 (0.09 to 1.13), common language 1.56 (0.24 to 2.88), both in the euro 0.09 (0.03 to 0.14)."></div>
           <figcaption>10% more distance means about 3.5% less trade. A shared border adds about 84%. A common language means roughly 4.8× as much, though the wide band means the true effect could be much smaller. Sharing the euro adds about 9%.</figcaption>
+          <aside class="plain" aria-label="In plain English">
+            <h4>In plain English</h4>
+            <p>Each dot shows how much one factor changes trade when the others are held fixed. The line through it is the range the true value most likely falls in.</p>
+            <p>If a line reaches zero, the effect might not be real. Distance's range just touches zero, so treat it as likely rather than certain.</p>
+            <p>Language's range runs from about 1.3× to about 18× as much trade. Language clearly matters; its exact size is uncertain.</p>
+          </aside>
         </figure>
       </section>
 

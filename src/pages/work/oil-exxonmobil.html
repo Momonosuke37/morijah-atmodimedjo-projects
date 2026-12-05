@@ -49,6 +49,12 @@
                aria-label="Line chart, January 2010 to June 2022, indexed to 100. Oil and ExxonMobil both fall sharply in 2014 to 2016 and in early 2020, then recover; OPEC output stays comparatively flat."></div>
           <ul class="legend"><li class="oil">Crude oil</li><li class="xom">ExxonMobil share price</li><li class="opec">OPEC output</li></ul>
           <figcaption>Indexed to January 2010 = 100. Both drop in the 2014–16 oil glut and the 2020 COVID shock. The stock-price model explains 71% of the variation (R² = 0.71); oil's effect is positive and significant (p &lt; 0.001). Hover, or focus the chart and use the arrow keys, to read exact months.</figcaption>
+          <aside class="plain" aria-label="In plain English">
+            <h4>In plain English</h4>
+            <p>An oil company earns more when the thing it sells costs more, so it makes sense that investors value ExxonMobil higher when oil is expensive.</p>
+            <p><strong>R² = 0.71</strong> means oil's price and OPEC's output together account for about 71% of the share price's ups and downs over these 12 years. The other 29% comes from things this data doesn't cover, such as the overall stock market.</p>
+            <p><strong>r = 0.49</strong> measures how closely oil and the stock move together on a scale from 0 (no link) to 1 (lockstep). 0.49 is a solid but far from perfect link.</p>
+          </aside>
         </figure>
 
         <figure class="figure">
@@ -57,6 +63,11 @@
           <div class="chart" data-chart="oil-returns" role="img"
                aria-label="Correlations with ExxonMobil's monthly return: oil price 0.13, OPEC output minus 0.05, capital spending 0.03."></div>
           <figcaption>All three correlations with monthly returns sit near zero. I read this as a real result, not a failure: short-term returns are driven mostly by things outside this data, such as market-wide sentiment. A model built to explain returns would add market and interest-rate factors.</figcaption>
+          <aside class="plain" aria-label="In plain English">
+            <h4>In plain English</h4>
+            <p>Over years, the stock follows oil. But knowing how oil moved in a single month tells you almost nothing about whether the stock rose or fell that month.</p>
+            <p>Short-term moves are driven mostly by the whole market's mood and the news. Numbers this close to 0 mean there's no useful pattern to trade on.</p>
+          </aside>
         </figure>
 
         <figure class="figure">
@@ -65,6 +76,12 @@
           <div class="chart" data-chart="oil-regime" role="img"
                aria-label="Average CAPEX: 13.28 billion dollars in low-oil-price periods, 11.80 billion in medium, 18.21 billion in high."></div>
           <figcaption>Average capital spending is 37% higher in high-price environments than in low ones (Welch t-test: t = −2.79, p = 0.006). Medium-price periods are the lowest of all, consistent with caution when the direction of prices is unclear. One caution I'd add as a reviewer: CAPEX is reported per filing and was carried forward to fill the months in between, so the test sees more independent observations than really exist. The direction is clear; the precision is likely overstated.</figcaption>
+          <aside class="plain" aria-label="In plain English">
+            <h4>In plain English</h4>
+            <p><strong>Capital spending</strong> is money put into long-term assets: new wells, platforms and equipment.</p>
+            <p>When oil prices were high, ExxonMobil's average was $18.2 billion, against $13.3 billion when prices were low: about 37% more.</p>
+            <p><strong>p = 0.006</strong> means that if high and low periods really didn't differ, a gap this large would appear by chance less than 1 time in 100. As explained under the chart, the true certainty is somewhat lower than that.</p>
+          </aside>
         </figure>
 
         <figure class="figure">
@@ -78,6 +95,12 @@
           <div class="chart" data-chart="oil-lag" data-control="lag" data-output="lag-out" role="img"
                aria-label="Correlation between past oil prices and current CAPEX: 0.236 at one month, 0.295 at two months, 0.347 at three months."></div>
           <figcaption>The link strengthens the further back you look: 0.236, then 0.295, then 0.347. In a regression on <em>current</em> oil price alone, CAPEX is barely explained (R² = 0.04). Investment follows sustained conditions, not this month's price.</figcaption>
+          <aside class="plain" aria-label="In plain English">
+            <h4>In plain English</h4>
+            <p>Companies don't commit billions because of one good month. They wait to see whether high prices last.</p>
+            <p>That's why oil's price from three months ago lines up with today's spending better than this month's price does. The link is still moderate, not strong.</p>
+            <p>For anyone budgeting or forecasting: expect investment to react a season after prices move, not right away.</p>
+          </aside>
         </figure>
       </section>
 

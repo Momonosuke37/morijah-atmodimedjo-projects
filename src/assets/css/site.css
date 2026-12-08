@@ -142,7 +142,11 @@ p { margin: 0 0 1em; }
 .story.is-scrubbed .story-steps li.is-active { opacity: 1; transform: none; filter: none; }
 .story.is-scrubbed .story-steps strong { display: block; color: var(--signal); font-size: var(--t-base); margin-bottom: 4px; }
 .story.is-scrubbed .lens-stage { margin-top: clamp(28px, 5vh, 56px); height: clamp(220px, 42vh, 440px); }
-.story.is-scrubbed .lens-caption { margin-top: 44px; }
+.story.is-scrubbed .lens-caption { margin-top: 18px; }
+.story-progress { display: none; }
+.story.is-scrubbed .story-progress { display: block; width: 100%; margin-top: 48px; }
+.story-progress .track { position: relative; height: 4px; border-radius: 2px; background: rgb(255 255 255 / 0.1); overflow: hidden; }
+.story-progress .fill { position: absolute; inset: 0; border-radius: inherit; background: var(--signal); transform: scaleX(0); transform-origin: left center; will-change: transform; }
 
 /* ---------- About timeline: each year pins beside its chapter ---------- */
 .timeline { list-style: none; margin: 0; padding: 0; }
@@ -321,7 +325,8 @@ details.data th, details.data td { padding: 3px 14px 3px 0; text-align: left; fo
   .story-key { margin-top: 14px; gap: 6px; }
   .story-key ul { flex-direction: column; gap: 4px; font-size: var(--t-sm); }
   .story.is-scrubbed .lens-stage { height: clamp(180px, 30vh, 260px); margin-top: 16px; }
-  .story.is-scrubbed .lens-caption { margin-top: 36px; }
+  .story.is-scrubbed .lens-caption { margin-top: 14px; }
+  .story.is-scrubbed .story-progress { margin-top: 40px; }
   .index a, .index .row { grid-template-columns: 1fr auto; }
   .index a p, .index .row p { grid-column: 1 / -1; grid-row: 2; }
   .index .fig { grid-column: 2; grid-row: 1; }

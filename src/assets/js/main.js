@@ -177,6 +177,7 @@
     // Two modes: the scroll drives the lens (story), or the visitor does (hover, drag, keys).
     let manual = false, manualFromY = 0, ticking = false, lastStep = -1;
     const stage = base.parentElement;
+    const fill = story.querySelector('.story-progress .fill');
     lens.style.opacity = read.style.opacity = '1'; // the lens is always there to be grabbed
 
     function frame() {
@@ -185,6 +186,7 @@
       const travel = rect.height - window.innerHeight;
       const p = clamp01(-rect.top / (travel || 1));
       const step = stepFor(p);
+      if (fill) fill.style.transform = `scaleX(${p})`;
       if (step !== lastStep) {
         steps.forEach((el, k) => el.classList.toggle('is-active', k === step));
         lastStep = step;
